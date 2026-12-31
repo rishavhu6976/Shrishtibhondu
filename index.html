@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Shrishti</title>
+<meta name="claude:search" content="A pink romantic New Year surprise website with fireworks, a photo scrapbook, a letter, a wishes box and a gift that opens to a video.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f6;--card:#ffffffb8;--ink:#4a1030;--rose:#c8356b;--line:#f0a7c2;--lav:#e6dafa;--paper:#fffaf2;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#230a19;--card:#ffffff14;--ink:#ffe9f1;--rose:#ff85b0;--line:#8d3b62;--lav:#35204d;--paper:#3a1729;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#230a19;--card:#ffffff14;--ink:#ffe9f1;--rose:#ff85b0;--line:#8d3b62;--lav:#35204d;--paper:#3a1729;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg),var(--lav)) fixed,var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.2;margin:.3em 0}
+button,.file{font:600 1rem 'DM Sans',sans-serif;min-height:46px;padding:10px 20px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:active{transform:scale(.97)}
+.main{background:#b92d61;color:#fff}
+main{max-width:640px;margin:auto;padding:20px 18px 190px;text-align:center}
+section{display:none}section.on{display:block;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.back{display:block;margin-bottom:12px}
+.menu button{display:block;width:100%;margin:14px 0;padding:24px;border-radius:22px;box-shadow:0 0 22px #ff6fa555;backdrop-filter:blur(10px);font-size:1.3rem}
+.menu button:hover{transform:translateY(-3px)}
+#intro{position:fixed;inset:0;z-index:5;background:radial-gradient(circle at 50% 80%,#5b1a5e,#10092b 70%);color:#fff;display:grid;place-content:center;text-align:center;padding:24px;transition:.9s;overflow:hidden}
+#intro.gone{opacity:0;transform:scale(1.15);visibility:hidden}
+#intro>*:not(canvas,#year){position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#year{position:absolute;top:9%;width:100%;display:flex;justify-content:center;font:800 34vw/1.1 'Playfair Display',serif;max-height:1.1em;color:#ffd6e833;text-shadow:0 0 40px #ff77b7aa}
+#year span:last-child{animation:rise 2.8s .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(90%);opacity:0}}
+.pol{background:#fff;color:#4a1030;padding:10px 10px 30px;box-shadow:0 12px 26px #4a103040;margin:18px auto;max-width:340px;transform:rotate(-2deg);animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -8px}}
+.pol img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.ph{aspect-ratio:3/4;display:grid;place-content:center;background:#ffe0ec;padding:8px;font-size:.85rem}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.duo .pol{width:100%;padding:6px 6px 18px}
+.beat{animation:beat 1.2s infinite;font-size:1.4rem}
+@keyframes beat{30%{transform:scale(1.35)}}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 35px,#c8356b18 36px);border:1px solid var(--line);border-radius:6px;padding:20px;text-align:left;font:500 1.4rem/36px Caveat,cursive;transform-origin:top;animation:unfold 1.2s}
+@keyframes unfold{from{transform:perspective(800px) rotateX(-85deg);opacity:0}}
+textarea{width:100%;min-height:220px;border-radius:18px;border:2px solid var(--line);padding:16px;font:1rem/1.6 'DM Sans',sans-serif;background:var(--paper);color:var(--ink)}
+#gift{font-size:7rem;border:0;background:none;animation:beat 2s infinite}
+video{width:100%;max-height:70vh;border-radius:18px;background:#1a0812}
+#player{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:#4a1030ee;color:#fff;border-radius:22px;padding:8px;width:230px;font-size:.85rem}
+#player button,#player .file{min-height:40px;padding:6px 12px;background:#ffffff22;color:#fff;font-size:.85rem}
+#player input[type=range]{width:100%}
+.row{display:flex;gap:6px;align-items:center}
+#disc{font-size:1.8rem}.play #disc{animation:spin 3s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.eq{display:flex;gap:2px;height:16px;align-items:end}.eq i{width:3px;height:4px;background:#ffb3cf}
+.play .eq i{animation:eq .7s infinite alternate}.eq i:nth-child(2){animation-delay:.3s}.eq i:nth-child(3){animation-delay:.5s}
+@keyframes eq{to{height:16px}}
+.pop{position:fixed;z-index:9;bottom:-30px;pointer-events:none;animation:fly 2.4s forwards}
+@keyframes fly{to{transform:translateY(-105vh);opacity:0}}
+#player{width:250px;border:1px solid #ff9cc4aa;border-radius:28px;padding:12px;background:linear-gradient(135deg,#3a0a26f2,#a3205ce6);box-shadow:0 0 26px #ff4f9a88;backdrop-filter:blur(12px)}
+#player .row{justify-content:center;margin:2px 0}
+#disc{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1rem;background:radial-gradient(circle,#ff85b0 0 24%,#14060f 26% 45%,#3d2033 47% 50%,#14060f 52%);box-shadow:0 0 12px #ff85b0}
+#track{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 1.2rem Caveat,cursive}
+#player #pp{width:52px;height:52px;padding:0;border-radius:50%;background:linear-gradient(135deg,#ff6fae,#ffb36b);font-size:1.2rem;box-shadow:0 0 16px #ff6faecc}
+#player input[type=range]{accent-color:#ff85b0}
+.petal{position:fixed;top:-20px;z-index:-1;width:14px;height:18px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffc2d8,#ff5c97);opacity:.75;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(540deg)}}
+h1,h2{font-family:Caveat,cursive;font-weight:500;font-size:2.5rem}
+.pol{position:relative}
+.pol::before{content:'';position:absolute;top:-11px;left:32%;width:36%;height:24px;background:#ffd98acc;rotate:-4deg;z-index:1}
+.duo .pol:last-child,#memories>.pol:last-child{transform:rotate(2.5deg)}
+.menu button{font:500 1.8rem Caveat,cursive;rotate:-1.5deg;border:2px dashed var(--rose);box-shadow:5px 6px 0 var(--line)}
+.menu button:nth-child(even){rotate:1.8deg;border-radius:8px 30px}
+#count{font:500 1.8rem Caveat,cursive;font-variant-numeric:tabular-nums}
+.ask{margin:28px 0;padding:14px;min-height:170px}
+#no{transition:translate .25s}
+body{background:var(--bg)}
+.menu button{backdrop-filter:none;background:var(--paper);box-shadow:4px 5px 0 var(--line)}
+#player{backdrop-filter:none;background:#5a1537;box-shadow:0 4px 12px #0005}
+#disc,#player #pp{box-shadow:none}
+#player #pp{background:#ff6f9f}
+#year{text-shadow:none}
+.pol{animation:none;box-shadow:0 4px 10px #4a103030}
+.petal{will-change:transform;opacity:.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+<canvas id="sky"></canvas>
+<div id="year" aria-hidden="true"></div>
+<h1>Another year, another chapter of us.</h1>
+<p>Made with a little help from AI, but a whole lot of love.</p>
+<p id="count"></p>
+<div><button class="main" id="enter">Enter Our Little World ❤️</button></div>
+</div>
+
+<main>
+<section id="home" class="on">
+<h1>Hey, Shrishti! ❤️</h1><p>Something special, just for you.</p>
+<div class="menu"><button data-go="memories">📸 Memories</button><button data-go="manifest">✨ Manifestation</button><button data-go="surprise">🎁 Surprise</button><button data-go="notes">💌 Notes</button></div>
+<div class="ask"><h2 id="q">Feb mein milogi?</h2><button class="main" id="yes">Haan</button> <button id="no">Nahi</button></div>
+<p>Made with love, exclusively for you. ❤️</p>
+</section>
+
+<section id="memories">
+<button class="back" data-go="home">‹ Back</button>
+<h2>Memories ke naam pe ye trends hain. 🥀</h2>
+<div class="pol"><img data-src="media/photo1.jpg" alt="Photo 1" loading="lazy"></div>
+<div class="duo"><div class="pol"><img data-src="media/photo2-her.jpg" alt="Shrishti" loading="lazy"></div><span class="beat">💘➜</span><div class="pol"><img data-src="media/photo2-me.jpg" alt="Me, surrendering" loading="lazy"></div></div>
+<div class="pol"><img data-src="media/photo3.jpg" alt="Photo 3" loading="lazy"></div>
+</section>
+
+<section id="notes">
+<button class="back" data-go="home">‹ Back</button>
+<div class="letter">
+<p>Firstly, Happy New Year Bbgggg,</p>
+<p>Website mein AI ki thodi help li hai lekin ye khud se likha hai. I hope tum bhi kuch likho wish karte time, dekhte hain kya hota hai, aage likhti ho ya nahi. 🥀</p>
+<p>Toh it's going about a year knowing you, 10 mahine se relationship mein hain. 🥰 Pata nahi milenge kab. I hope Feb mein mil lein, tabhi 1 saal bhi pure ho jayenge ek dusre ko jaante hue... I hope so, baaki dekho kya hota hai. 🦇</p>
+<p>Aur I love you so much. Zyada letters nahi likh rahe kyunki ye letter hai. 😡 Gussa mat karna.</p>
+<p>Aur haan, tum dikhti achhi ho. Ulta mat bola karo. Poochha tumse kya? Nahi bolti mera chehra? Ye sab kahin bolte dikhi na toh pitegi bahut. Abhi toh online hai toh kuch kar nahi sakte, jab milenge tab pitengi. ☹️</p>
+<p>Waise online relationship se chid ho rahi humko. 😞😞 Pata nahi aajkal se chul ho rahi tumhare paas jaane ki, in a good way.</p>
+<p>Raat ko kabhi-kabhi lagta hai aisa ki paas hoti, abhi pakad ke lete hote bagal mein. Chalte-chalte random aa jaata dimaag mein. Saath mein hoti toh kitna maza aata.</p>
+<p>Aur kuch kar bhi nahi paate tumhare liye random surprises de paate. Udhar hote toh didi ne bataya tha tumko surprises bahut pasand hain. Tum mana karti lekin tumko chahiye hota.</p>
+<p>Aur kabhi-kabhi ganda sochte, haan kabhi-kabhi. 😞😞 Sorry uske liye. Aur kuch-kuch hai, tumko nahi batayenge, warna chidayegi nahi toh maze legi. 😡</p>
+<p>Baaki I love you.</p>
+<p>I hope tumhara sab achha ho, hum aise saath rahein, ladte bhi rahein. Aur haan, pata hai humko jealousy bahut zyada hi ho rahi, kisse aur kya, woh mat poochhna. 🥀</p>
+</div>
+</section>
+
+<section id="manifest">
+<button class="back" data-go="home">‹ Back</button>
+<h2>Our Little Manifestations ✨</h2>
+<p>Sab hum hi bol lein toh tum kya bologi? Aake batao tum WhatsApp pe kya-kya manifest karna chahti ho.</p>
+<textarea id="wish" aria-label="Your wishes" placeholder="Write everything you wish for us... ❤️"></textarea>
+<p><button class="main" id="save">Save Our Wishes ✨</button> <button id="wa">Send on WhatsApp</button></p>
+<p id="msg" role="status"></p>
+</section>
+
+<section id="surprise">
+<button class="back" data-go="home">‹ Back</button>
+<h2>Surprise 🎁</h2>
+<button id="gift" aria-label="Open the gift">🎁</button>
+<div id="open" hidden><video id="vid" controls autoplay loop playsinline preload="none"></video><p id="novid" hidden>The video will appear here soon. 🎬</p><p>Ye lo, khud raho. Video bhej denge ye wala WhatsApp pe. 😝</p></div>
+</section>
+</main>
+
+<div id="player">
+<div class="row"><span id="disc">♥</span><span class="eq"><i></i><i></i><i></i></span><span id="track">Our song</span></div>
+<div class="row"><button id="pp" aria-label="Play or pause">▶</button><button id="mute">🔊</button><label class="file">MP3<input type="file" id="pick" accept="audio/*" hidden></label></div>
+<input type="range" id="vol" min="0" max="1" step=".05" value=".7" aria-label="Volume">
+</div>
+
+<script>
+const YEAR="2027";            // change the year here
+const API_URL="";             // optional backend: GET returns {wishes}, POST accepts {wishes}
+const SONG="media/song.mp3", VIDEO="media/video.mp4";
+const $=s=>document.querySelector(s);
+$('#year').innerHTML=[...YEAR].map(c=>`<span>${c}</span>`).join('');
+function hearts(n=8){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='pop';h.textContent=['💗','✨','❤️'][i%3];h.style.left=Math.random()*95+'vw';h.style.animationDelay=Math.random()+'s';document.body.append(h);setTimeout(()=>h.remove(),3600)}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.go));$('#vid').pause();scrollTo(0,0)});
+document.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const d=document.createElement('div');d.className='ph';d.textContent='📷 '+i.alt+' coming soon';i.replaceWith(d)};i.src=i.dataset.src});
+
+const au=new Audio(SONG);au.loop=true;au.volume=.7;
+const play=()=>au.play().catch(e=>{$('#track').textContent=e.name==='NotAllowedError'?'Tap ▶ to play':'Tap MP3 to add our song'});
+au.play().catch(()=>{});
+for(let i=0;i<8;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=7+Math.random()*8+'s';p.style.animationDelay=-Math.random()*15+'s';p.style.scale=.6+Math.random()*.7;document.body.append(p)}
+au.onplay=()=>{$('#player').classList.add('play');$('#pp').textContent='⏸';$('#track').textContent=au.dataset.name||'Our song'};
+au.onpause=()=>{$('#player').classList.remove('play');$('#pp').textContent='▶'};
+$('#pp').onclick=()=>au.paused?play():au.pause();
+$('#mute').onclick=()=>{au.muted=!au.muted;$('#mute').textContent=au.muted?'🔇':'🔊'};
+$('#vol').oninput=e=>au.volume=e.target.value;
+$('#pick').onchange=e=>{const f=e.target.files[0];if(!f)return;au.src=URL.createObjectURL(f);au.dataset.name=f.name;play()};
+$('#enter').onclick=()=>{$('#intro').classList.add('gone');hearts();play()};
+
+const midnight=new Date(+YEAR,0,1);
+(function tick(){const s=Math.floor((midnight-Date.now())/1000);
+ if(s<=0){$('#count').textContent='Happy New Year, Shrishti! 🎆';hearts(12);return}
+ $('#count').textContent=`${YEAR} mein ${s>86400?Math.floor(s/86400)+' din ':''}${Math.floor(s%86400/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s baaki`;setTimeout(tick,1000)})();
+const no=$('#no');let tries=0;
+const run=()=>{no.style.translate=`${(Math.random()-.5)*180}px ${Math.random()*50}px`;no.textContent=['Pakdo pehle','Soch lo','Pitogi','Nahi chalega'][tries++%4]};
+no.onpointerenter=run;no.onclick=run;
+$('#yes').onclick=()=>{$('#q').textContent='Pakka! Ab mukarna mat ❤️';no.hidden=true;hearts(12)};
+
+const wish=$('#wish'),msg=$('#msg');
+try{wish.value=localStorage.getItem('wishes')||''}catch(e){}
+if(API_URL)fetch(API_URL).then(r=>r.json()).then(d=>{if(d.wishes&&!wish.value)wish.value=d.wishes}).catch(()=>{});
+$('#save').onclick=async()=>{
+ if(!wish.value.trim()){msg.textContent='Write a wish first.';return}
+ try{
+  if(API_URL){const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wishes:wish.value})});if(!r.ok)throw 0}
+  localStorage.setItem('wishes',wish.value);
+  msg.textContent='Your wishes are safe in our little universe. ❤️'+(API_URL?'':' (Saved on this phone only. Send them on WhatsApp too.)');hearts()
+ }catch(e){msg.textContent='Not saved. Copy your wishes or send them on WhatsApp.'}
+};
+$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(wish.value),'_blank');
+
+const v=$('#vid');
+v.onerror=()=>{v.hidden=true;$('#novid').hidden=false};
+$('#gift').onclick=()=>{$('#gift').hidden=true;$('#open').hidden=false;v.src=VIDEO;v.play().catch(()=>{});hearts()};
+let wasOn=false;
+v.onplaying=()=>{if(!au.paused){wasOn=true;au.pause()}};
+v.onpause=()=>{if(wasOn){wasOn=false;play()}};
+document.querySelector('[data-go=surprise]').addEventListener('click',()=>{if(v.src&&!v.hidden)v.play().catch(()=>{})});
+
+const c=$('#sky'),x=c.getContext('2d'),R=Math.random;let P=[],K=[],next=0;
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+(function draw(t=0){
+ if($('#intro').classList.contains('gone'))return;
+ x.clearRect(0,0,c.width,c.height);
+ if(t>next){next=t+700+R()*900;K.push({x:R()<.5?0:c.width,y:c.height,tx:c.width*(.15+R()*.7),ty:c.height*(.1+R()*.4),p:0,col:['#ff6fae','#b57bff','#ff4560','#fff','#ffd36b'][R()*5|0]})}
+ K=K.filter(k=>{k.p+=.018;const px=k.x+(k.tx-k.x)*k.p,py=k.y+(k.ty-k.y)*Math.sin(k.p*1.57);x.fillStyle=k.col;x.fillRect(px,py,3,8);
+  if(k.p<1)return true;for(let i=0;i<20;i++){const a=R()*6.28,s=R()*3+.5;P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,col:k.col})}return false});
+ P=P.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.016;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.fillRect(p.x,p.y,2.5,2.5);return p.l>0});
+ x.globalAlpha=1;requestAnimationFrame(draw)
+})();
+</script>
+</body>
+</html>
